@@ -1,0 +1,336 @@
+/* ═══════════════════════════════════════════════════════════════
+   TRAILORS — BESPOKE TAILORING
+   School Uniform Partnerships Section Styles
+═══════════════════════════════════════════════════════════════ */
+
+.partnerships-section {
+  padding: var(--section-pad);
+  background: var(--charcoal);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background decoration */
+.partnerships-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.3;
+}
+
+/* Section header */
+.partnerships-section .container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.section-tagline {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.section-tagline span {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: inline-block;
+  padding: 8px 20px;
+  border: 1px solid var(--border-gold);
+  border-radius: 100px;
+}
+
+.partnerships-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  color: var(--cream);
+  text-align: center;
+  margin-bottom: 24px;
+  line-height: 1.1;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--cream-dim);
+  line-height: 1.7;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+
+/* Partnerships grid */
+.partnerships-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 32px;
+  margin-top: 60px;
+}
+
+/* Partnership cards */
+.partnership-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.partnership-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(192,160,98,0.03) 0%, transparent 60%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.partnership-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-8px);
+  box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+}
+
+.partnership-card:hover::before {
+  opacity: 1;
+}
+
+/* School logo */
+.school-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-gold);
+  border-radius: 50%;
+  margin-bottom: 8px;
+  transition: var(--transition);
+}
+
+.school-logo i {
+  font-size: 1.5rem;
+  color: var(--gold);
+}
+
+.partnership-card:hover .school-logo {
+  background: var(--gold);
+  transform: scale(1.1);
+}
+
+.partnership-card:hover .school-logo i {
+  color: var(--obsidian);
+}
+
+/* Partnership content */
+.partnership-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--cream);
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+.partnership-card > p {
+  font-size: 0.95rem;
+  color: var(--cream-dim);
+  line-height: 1.7;
+  flex: 1;
+}
+
+/* Partnership details */
+.partnership-details {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-top: auto;
+}
+
+.partnership-details p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.partnership-details p:last-child {
+  margin-bottom: 0;
+}
+
+.partnership-details strong {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .partnerships-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .partnerships-section {
+    padding: 80px 0;
+  }
+  
+  .partnerships-section .container {
+    padding: 0 20px;
+  }
+  
+  .section-tagline span {
+    font-size: 0.7rem;
+    padding: 6px 16px;
+  }
+  
+  .partnerships-section h2 {
+    font-size: 2rem;
+  }
+  
+  .section-subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 40px;
+  }
+  
+  .partnerships-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 40px;
+  }
+  
+  .partnership-card {
+    padding: 24px;
+  }
+  
+  .school-logo {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .school-logo i {
+    font-size: 1.2rem;
+  }
+  
+  .partnership-card h3 {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .partnership-card {
+    padding: 20px;
+  }
+  
+  .partnership-details {
+    padding: 16px;
+  }
+}
+
+/* ═══════════════════════════════════
+   CAROUSEL SYSTEM (NEW LAYER)
+═══════════════════════════════════ */
+
+.partnership-carousel {
+  position: relative;
+  overflow: hidden;
+  margin-top: 60px;
+}
+
+.partnership-track {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+
+.partnership-slide {
+  min-width: 100%;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.5s ease;
+  display: none;
+}
+
+.partnership-slide.active {
+  opacity: 1;
+  transform: scale(1);
+  display: block;
+}
+
+/* Split layout */
+.partnership-layout {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  background: var(--surface);
+  padding: 40px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+/* Image side */
+.partnership-image img {
+  width: 320px;
+  height: 420px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* Make your existing card fit */
+.partnership-layout .partnership-card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* Controls */
+.carousel-controls {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.carousel-controls button {
+  background: transparent;
+  border: 1px solid var(--border-gold);
+  color: var(--gold);
+  padding: 10px 16px;
+  margin: 0 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.carousel-controls button:hover {
+  background: var(--gold);
+  color: var(--obsidian);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .partnership-layout {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .partnership-image img {
+    width: 100%;
+    height: 260px;
+  }
+}

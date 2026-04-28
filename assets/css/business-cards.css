@@ -1,0 +1,216 @@
+/* ═══════════════════════════════════════════════════════════════
+   TRAILORS — BESPOKE TAILORING
+   Business Cards Section Styles
+═══════════════════════════════════════════════════════════════ */
+
+.section-padding {
+  padding: var(--section-pad);
+  background: var(--obsidian);
+  position: relative;
+}
+
+/* Background decoration */
+.section-padding::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.3;
+}
+
+.section-padding .container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.section-padding h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  color: var(--cream);
+  text-align: center;
+  margin-bottom: 60px;
+  line-height: 1.1;
+}
+
+/* Business cards container */
+.business-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 40px;
+  margin-bottom: 60px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Individual business card */
+.business-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: var(--transition);
+  position: relative;
+}
+
+.business-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(192,160,98,0.03) 0%, transparent 60%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.business-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--border-gold);
+  box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+}
+
+.business-card:hover::before {
+  opacity: 1;
+}
+
+.business-card a {
+  display: block;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Card image */
+.card-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.business-card:hover .card-image {
+  transform: scale(1.05);
+}
+
+/* Download indicator */
+.business-card::after {
+  content: '↓';
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  background: rgba(192,160,98,0.9);
+  color: var(--obsidian);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: var(--transition);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.business-card:hover::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Business description */
+.business-description {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+}
+
+.business-description::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(192,160,98,0.02) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.business-description p {
+  font-size: 1rem;
+  color: var(--cream-dim);
+  line-height: 1.8;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .business-cards-container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 80px 0;
+  }
+  
+  .section-padding .container {
+    padding: 0 20px;
+  }
+  
+  .section-padding h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+  }
+  
+  .business-cards-container {
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  
+  .card-image {
+    height: 200px;
+  }
+  
+  .business-description {
+    padding: 30px 20px;
+  }
+  
+  .business-description p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 480px) {
+  .business-cards-container {
+    gap: 20px;
+  }
+  
+  .card-image {
+    height: 180px;
+  }
+  
+  .business-description {
+    padding: 24px 16px;
+  }
+  
+  .business-description p {
+    font-size: 0.9rem;
+  }
+}
